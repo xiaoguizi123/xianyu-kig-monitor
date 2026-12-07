@@ -1,0 +1,25 @@
+# 运行基础配置
+browser:
+  headless: false                    # 闲鱼对无头浏览器风控极严，建议保持 false（有头模式）
+  channel: "msedge"                  # 使用本机真实浏览器（可选 "msedge" / "chrome" / ""）
+  user_data_dir: "data/browser_profile"
+  request_delay_min: 3.0             # 请求/翻页最小间隔（秒）
+  request_delay_max: 7.0             # 请求/翻页最大间隔（秒）
+
+search:
+  mode: "keyword"                    # "keyword"（全站关键词搜索）或 "seller"（固定卖家主页）
+  keywords:
+    - "摸鱼工坊"
+  sellers: []                        # mode 为 "seller" 时填写卖家主页 URL，例如 https://www.goofish.com/personal?userId=...
+  max_pages: 3
+  debug_save_raw: true               # 首次调试时保存最近一次原始响应到 data/debug_last_response.json
+
+database:
+  path: "data/kig_monitor.db"
+
+notifier:
+  enabled: true
+  channel: "console"                 # 可选: console / feishu / wecom / serverchan
+  webhook_url: ""                    # 飞书或企业微信机器人 Webhook
+  notify_on_empty: false             # 无上新且无降价时是否推送
+  alert_on_captcha: true             # Cookie 失效或触发滑块时是否发送告警

@@ -1,0 +1,20 @@
+# Python 缓存与虚拟环境
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# 运行时数据与敏感登录态（切勿提交到仓库）
+data/*.db
+data/*.sqlite
+data/browser_profile/
+data/cookies.json
+data/debug_*
+data/latest_report.html
+logs/*.log
+
+# 本地敏感配置覆盖
+config/settings.local.yaml
+.env
